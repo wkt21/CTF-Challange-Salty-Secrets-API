@@ -1,0 +1,6 @@
+{
+  "username": "victim",
+  "timestamp": 1721505000,
+  "hash": "....",
+  "hint": "Multiple salts are used (user, global, time-based). Flag format: CTF{...}"
+}

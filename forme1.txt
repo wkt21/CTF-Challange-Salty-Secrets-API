@@ -1,0 +1,35 @@
+import hashlib
+
+username = "victim"
+timestamp = 1721505000
+target_hash = "PUT_HASH_HERE"
+
+GLOBAL_SALT = "GLOBAL_SALT_2026"
+
+def user_salt(username):
+    return "USR_" + hashlib.md5(username.encode()).hexdigest()[:8]
+
+def time_salt(ts):
+    return "T_" + str(int(ts // 600))
+
+def sha1(x):
+    return hashlib.sha1(x.encode()).hexdigest()
+
+us = user_salt(username)
+tsalt = time_salt(timestamp)
+
+charset = "abcdefghijklmnopqrstuvwxyz_"
+prefix = "CTF{"
+suffix = "}"
+
+def brute():
+    for a in charset:
+        for b in charset:
+            for c in charset:
+                candidate = f"{prefix}{a}{b}{c}{suffix}"
+                data = us + GLOBAL_SALT + tsalt + candidate
+                if sha1(data) == target_hash:
+                    print("FOUND FLAG:", candidate)
+                    return
+
+brute()
